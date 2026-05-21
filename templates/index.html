@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICek - Illustration Check</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="wrap">
+            <h1>ICek</h1>
+            <p>cek gambar AI atau manusia, lumayan akurat lah 😅</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="wrap">
+            <button onclick="switchTab('detect')" class="nav-btn active">Deteksi</button>
+            <button onclick="switchTab('about')" class="nav-btn">Tentang</button>
+        </div>
+    </nav>
+
+    <main>
+
+        <section id="detect-tab" class="tab active">
+            <div class="main-grid">
+
+                <div class="card">
+                    <h2>Upload Gambar</h2>
+                    <p class="desc">masukin gambar dulu, nanti kita cek bareng</p>
+
+                    <input type="file" accept="image/*" onchange="handleFileSelect(event)" class="file-input">
+
+                    <div id="preview" class="preview-box">
+                        <img id="preview-image" src="" alt="preview" style="display:none;">
+                    </div>
+
+                    <button onclick="analyzeImage()" class="btn-main">
+                        Cek Sekarang
+                    </button>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="side-card">
+                    <h3>Tips Upload</h3>
+                    <p>Gunakan gambar yang jelas agar hasil lebih akurat.</p>
+
+                    <div class="tip-box">
+                        ✔ Format: JPG / PNG<br>
+                        ✔ Resolusi tinggi lebih baik<br>
+                        ✔ Hindari blur atau noise
+                    </div>
+
+                    <div class="tip-box">
+                        ⚡ AI biasanya punya pola aneh di detail kecil (mata, tangan, tekstur)
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="about-tab" class="tab">
+            <div class="wrap">
+                <div class="card">
+                    <h2>Tentang</h2>
+
+                    <p>
+                        Ini project sederhana untuk membantu membedakan gambar AI dan gambar asli.
+                        Walaupun tidak selalu 100% akurat, setidaknya bisa jadi patokan awal.
+                    </p>
+
+                    <div class="info-list">
+                        <p><strong>Nama:</strong> Nabil Lianto Tasmin</p>
+                        <p><strong>NIM:</strong> 2422410946</p>
+
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/nabilliantotasmin/?hl=en" target="_blank" class="social-btn ig">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+
+                            <a href="https://wa.me/6287890723671" target="_blank" class="social-btn wa">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>ICek • masih terus di improve pelan pelan</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
